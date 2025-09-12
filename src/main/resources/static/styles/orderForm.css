@@ -1,0 +1,172 @@
+/* orderForm.css */
+
+/* Reset / base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 1.5rem;
+    background: #fbfbfb;
+    color: #222;
+    line-height: 1.4;
+}
+
+/* Form container */
+form.order-form {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e6e6e6;
+    border-radius: 10px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 6px 20px rgba(18, 38, 63, 0.06);
+}
+
+/* Header */
+h1 {
+    margin: 0 0 0.75rem 0;
+    color: #d35400;
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+form img {
+    display: block;
+    margin: 0.4rem auto 1rem auto;
+    max-width: 140px;
+    height: auto;
+}
+
+/* Minor headings */
+h3 {
+    margin: 1rem 0 0.5rem 0;
+    color: #2c7a5f;
+    font-size: 1.05rem;
+    border-bottom: 1px solid #f1f1f1;
+    padding-bottom: 0.35rem;
+}
+
+/* Link to design more tacos */
+a#another {
+    display: inline-block;
+    margin: 0.4rem 0 0.8rem 0;
+    text-decoration: none;
+    color: #207a6b;
+    font-weight: 600;
+}
+
+a#another:hover {
+    text-decoration: underline;
+}
+
+/* Taco list */
+ul {
+    margin: 0.25rem 0 1rem 1.1rem;
+    padding: 0;
+    list-style: disc;
+}
+
+ul li {
+    margin: 0.2rem 0;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Labels and inputs layout */
+label {
+    display: inline-block;
+    width: 160px; /* fixed label column */
+    vertical-align: middle;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    display: inline-block;
+    width: calc(100% - 180px); /* allow for label width + small gap */
+    max-width: 500px;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid #cfcfcf;
+    border-radius: 8px;
+    font-size: 0.98rem;
+    vertical-align: middle;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .12s ease;
+}
+
+/* Make inputs stack on small screens */
+@media (max-width: 680px) {
+    label, input[type="text"] {
+        display: block;
+        width: 100%;
+    }
+
+    input[type="text"] {
+        margin-top: 0.25rem;
+    }
+}
+
+/* Input focus */
+input[type="text"]:focus {
+    border-color: #27ae60;
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.09);
+}
+
+/* Inline breaks between fields */
+br {
+    display: block;
+    content: "";
+    margin: 0.25rem 0;
+}
+
+/* Credit card / payment group: keep labels consistent */
+#ccNumber, #ccExpiration, #ccCVV {
+    max-width: 220px;
+}
+
+/* Submit button */
+input[type="submit"] {
+    display: inline-block;
+    padding: 0.65rem 1rem;
+    margin-top: 1rem;
+    background: linear-gradient(180deg, #ea7f24, #d35400);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(211, 84, 0, 0.18);
+}
+
+input[type="submit"]:hover {
+    filter: brightness(0.95);
+}
+
+/* Accessibility: focus outline for keyboard users */
+a:focus, input:focus, button:focus {
+    outline: 3px solid rgba(39, 174, 96, 0.12);
+    outline-offset: 2px;
+}
+
+/* Small help text styling (if needed) */
+.hint {
+    display: inline-block;
+    margin-left: 0.4rem;
+    font-size: 0.88rem;
+    color: #666;
+}
+
+/* Visual tuning for mobile top/bottom spacing */
+@media (max-width: 420px) {
+    form {
+        padding: 1rem;
+    }
+
+    label {
+        width: 100%;
+    }
+}

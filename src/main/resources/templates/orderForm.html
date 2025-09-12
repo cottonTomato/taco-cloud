@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:th="http://www.thymeleaf.org"
+        lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Taco Cloud</title>
+    <link rel="stylesheet" th:href="@{/styles/orderForm.css}"/>
+</head>
+<body>
+<form method="POST" th:action="@{/orders}" th:object="${tacoOrder}" class="order-form">
+    <h1>Order your taco creations!</h1>
+    <img th:src="@{/images/TacoCloud.png}" alt="TacoCloud Logo depicting a delicious Taco"/>
+    <a th:href="@{/design}" id="another">Design another taco</a><br/>
+    
+    <h3>Your tacos in this order:</h3>
+    <ul>
+        <li th:each="taco : ${tacoOrder.tacos}">
+            <span th:text="${taco.name}">taco name</span></li>
+    </ul>
+
+    <h3>Deliver my taco masterpieces to...</h3>
+    <label for="deliveryName">Name: </label>
+    <input id="deliveryName" type="text" th:field="*{user.name}"/>
+    <br/>
+
+    <label for="deliveryStreet1">Street address 1: </label>
+    <input id="deliveryStreet1" type="text" th:field="*{user.address.street1}"/>
+    <br/>
+
+    <label for="deliveryStreet2">Street address 2: </label>
+    <input id="deliveryStreet2" type="text" th:field="*{user.address.street2}"/>
+    <br/>
+
+    <label for="deliveryCity">City: </label>
+    <input id="deliveryCity" type="text" th:field="*{user.address.city}"/>
+    <br/>
+    <label for="deliveryState">State: </label>
+    <input id="deliveryState" type="text" th:field="*{user.address.state}"/>
+    <br/>
+    <label for="deliveryZip">Zip code: </label>
+    <input id="deliveryZip" type="text" th:field="*{user.address.zip}"/>
+    <br/>
+
+    <h3>Here's how I'll pay...</h3>
+    <label for="ccNumber">Credit Card #: </label>
+    <input id="ccNumber" type="text" th:field="*{user.creditCard.number}"/>
+    <br/>
+    <label for="ccExpiration">Expiration: </label>
+    <input id="ccExpiration" type="text" th:field="*{user.creditCard.expiration}"/>
+    <br/>
+    <label for="ccCVV">CVV: </label>
+    <input id="ccCVV" type="text" th:field="*{user.creditCard.cvv}"/>
+    <br/>
+
+    <input type="submit" value="Submit Order"/>
+</form>
+</body>
+</html>
