@@ -1,8 +1,10 @@
 package sia.taco_cloud.controllers;
 
+import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 import sia.taco_cloud.domains.tacos.Ingredient;
 import sia.taco_cloud.domains.tacos.Ingredient.Type;
@@ -56,11 +58,15 @@ public class DesignTacoController {
 
     @GetMapping
     public String showDesignForm() {
-        return "design";
+        return "designTaco";
     }
 
     @PostMapping
-    public String processTaco(Taco taco, @ModelAttribute TacoOrder tacoOrder) {
+    public String processTaco(@Valid Taco taco, Errors errors, @ModelAttribute TacoOrder tacoOrder) {
+        if (errors.hasErrors()) {
+            return "designTaco";
+        }
+
         tacoOrder.addTaco(taco);
         log.info("Processing taco: {}", taco);
 
